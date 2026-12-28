@@ -244,8 +244,8 @@
   </head>
   <body>
     <div class="controls">
-      <button class="control-btn" id="musicToggle">🔊 Music</button>
-      <button class="control-btn" id="confettiBtn">🎉 Confetti</button>
+      <button class="control-btn" id="musicToggle" type="button" aria-pressed="false">🔈 Music</button>
+      <button class="control-btn" id="confettiBtn" type="button" aria-pressed="true">🎉 Confetti: On</button>
     </div>
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
@@ -255,7 +255,7 @@
       const output = document.getElementById("output");
       const musicToggle = document.getElementById("musicToggle");
       const confettiBtn = document.getElementById("confettiBtn");
-      let musicEnabled = true;
+      let musicEnabled = false;
       let confettiEnabled = true;
 
       const audio = new Audio(
@@ -263,12 +263,18 @@
       );
       audio.loop = true;
       audio.volume = 0.22;
+      audio.preload = "none";
 
       function toggleMusic() {
         musicEnabled = !musicEnabled;
         musicToggle.textContent = musicEnabled ? "🔊 Music" : "🔈 Music";
+        musicToggle.setAttribute("aria-pressed", String(musicEnabled));
         if (musicEnabled) {
-          audio.play().catch(() => {});
+          audio.play().catch(() => {
+            musicEnabled = false;
+            musicToggle.textContent = "🔈 Music";
+            musicToggle.setAttribute("aria-pressed", "false");
+          });
         } else {
           audio.pause();
         }
@@ -298,8 +304,9 @@
       confettiBtn.addEventListener("click", () => {
         confettiEnabled = !confettiEnabled;
         confettiBtn.textContent = confettiEnabled
-          ? "🎉 Confetti"
-          : "🎊 Confetti";
+          ? "🎉 Confetti: On"
+          : "🎊 Confetti: Off";
+        confettiBtn.setAttribute("aria-pressed", String(confettiEnabled));
       });
 
       document.addEventListener("click", createConfetti);
