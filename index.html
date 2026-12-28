@@ -240,7 +240,22 @@
           margin-top: 24px;
         }
       }
-    </style>
+            :focus-visible {
+          outline: 3px solid currentColor;
+          outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+</style>
   </head>
   <body>
     <div class="controls">
@@ -255,8 +270,11 @@
       const output = document.getElementById("output");
       const musicToggle = document.getElementById("musicToggle");
       const confettiBtn = document.getElementById("confettiBtn");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let musicEnabled = false;
-      let confettiEnabled = true;
+      let confettiEnabled = !prefersReducedMotion;
+      confettiBtn.textContent = confettiEnabled ? "🎉 Confetti: On" : "🎊 Confetti: Off";
+      confettiBtn.setAttribute("aria-pressed", String(confettiEnabled));
 
       const audio = new Audio(
         "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
@@ -311,7 +329,17 @@
 
       document.addEventListener("click", createConfetti);
       setInterval(createConfetti, 1200);
+      function pause(duration) {
+        return new Promise((resolve) => setTimeout(resolve, prefersReducedMotion ? 0 : duration));
+      }
+
       function slowPrint(msg, delay = 40) {
+        if (prefersReducedMotion) {
+          const line = document.createElement("span");
+          line.textContent = msg;
+          output.append(line, document.createElement("br"));
+          return Promise.resolve();
+        }
         return new Promise((resolve) => {
           let i = 0;
           function type() {
@@ -335,6 +363,7 @@
         output.innerHTML = "";
       }
       async function heartAnimation() {
+        if (prefersReducedMotion) return;
         const heart = [
           "   ..       ..   ",
           "  ....     ....  ",
@@ -352,38 +381,38 @@
           clearScreen();
           output.innerHTML =
             "<div class='heart'>" + heart.join("<br>") + "</div>";
-          await new Promise((r) => setTimeout(r, 1000));
+          await pause(1000);
         }
         clearScreen();
       }
       async function runProgram() {
         clearScreen();
         await slowPrint("Booting birthday program 💻...");
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await heartAnimation();
         await slowPrint("Hey babe 💕");
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint("I know today’s your special day...");
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint("So I wrote this code just for you 🥺💖");
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint("Happy birthday my love! 🎉🎂");
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint("You're not just special to me...");
         await slowPrint("You're the entire main function in my life 😌");
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint(
           "No syntax error could ever stop what I feel for you 💘",
         );
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint(
           "And I want you to always be my heart, my joy, and my everything 💘",
         );
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint(
           "I always have sleepless nights, thinking about how to achieve my dreams with you 💘",
         );
-        await new Promise((r) => setTimeout(r, 1000));
+        await pause(1000);
         await slowPrint(
           "I pray this year brings you peace, growth, and all the joy you deserve.",
         );
