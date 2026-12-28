@@ -271,6 +271,7 @@
       const musicToggle = document.getElementById("musicToggle");
       const confettiBtn = document.getElementById("confettiBtn");
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let musicEnabled = false;
       let confettiEnabled = !prefersReducedMotion;
       confettiBtn.textContent = confettiEnabled ? "🎉 Confetti: On" : "🎊 Confetti: Off";
