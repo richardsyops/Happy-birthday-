@@ -14,4 +14,4 @@ Then visit [http://localhost:8000](http://localhost:8000).
 
 ## Customize
 
-Edit the recipient-facing copy and presentation in `index.html`, and update the interactions in `script.js`. Keep the document language and mobile viewport metadata intact so assistive technology and mobile zoom continue to work.
+Edit the recipient-facing copy, styles and inline interactions in `index.html`. The page has no external JavaScript or CSS dependencies. Keep the document language and mobile viewport metadata intact so assistive technology and mobile zoom continue to work.
